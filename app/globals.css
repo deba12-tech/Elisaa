@@ -1,26 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
 @import "tailwindcss";
 
+/* ─── Design Tokens ──────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:        #080807;
+  --bg-card:   #0f0f0e;
+  --bg-light:  #131311;
+  --gold:      #c9a96e;
+  --gold-mute: #9a7a50;
+  --cream:     #f5f0e8;
+  --cream-dim: #b8aa96;
+  --text-dim:  #6a6054;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ─── Reset ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── Typography ─────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+.display-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+}
+
+/* ─── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-mute); border-radius: 2px; }
+
+/* ─── Container ──────────────────────────────── */
+.container { max-width: 1180px; margin: 0 auto; }
+
+/* ─── Nav links ──────────────────────────────── */
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover { color: var(--gold); }
+.nav-link:hover::after { width: 100%; }
+
+/* ─── Buttons ────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--gold); color: var(--bg);
+  font-family: var(--font-body); font-size: 0.72rem;
+  font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2.4rem;
+  border: none; cursor: pointer;
+  transition: background 0.3s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+}
+.btn-primary:hover {
+  background: var(--cream);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(201,169,110,0.25);
+}
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--gold);
+  font-family: var(--font-body); font-size: 0.72rem;
+  font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.95rem 2.2rem;
+  border: 1px solid var(--gold); cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-outline:hover {
+  background: var(--gold); color: var(--bg);
+  transform: translateY(-3px);
 }
